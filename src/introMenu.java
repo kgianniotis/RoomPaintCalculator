@@ -10,7 +10,7 @@ public class introMenu extends JFrame{
     public introMenu() {
 
         setTitle("House Paint Calculator");
-        setIconImage(new ImageIcon("assets/testIcon.jpg").getImage());
+        setIconImage(new ImageIcon("assets/brushIconNormal.png").getImage());
         setSize(450, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);

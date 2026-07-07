@@ -26,7 +26,7 @@ public class HousePaintGUI extends JFrame {
         rooms = new ArrayList<>();
 
         setTitle("House Paint Calculator");
-        setIconImage(new ImageIcon("assets/testIcon.jpg").getImage());
+        setIconImage(new ImageIcon("assets/brushIconNormal.png").getImage());
         setSize(750, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
