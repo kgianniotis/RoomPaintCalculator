@@ -21,5 +21,5 @@ I have added in this repository both a .jar file and an installer for an .exe if
 
 4. Create the .exe installer : 
 
-- jpackage --type app-image --name HousePaintCalculator --input . --main-jar HousePaintCalculator.jar --main-class src.IntroMenu --icon assets/appIcon.ico --dest installer
+- jpackage --type app-image --name HousePaintCalculator --input . --main-jar HousePaintCalculator.jar --main-class src.IntroMenu --icon assets/brushIcon.ico --dest installer
 

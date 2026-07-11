@@ -5,8 +5,8 @@ import javax.swing.*;
 
 public class HousePaintGUI extends JFrame {
 
-    private final JTextField heightField;
     private final JTextField roomNameField;
+    private final JTextField heightField;
     private final JTextField widthField;
     private final JTextField lengthField;
 
@@ -32,11 +32,11 @@ public class HousePaintGUI extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(15, 15));
 
-        // LEFT PANEL - room list
+        // LEFT PANEL - all rooms are here
         JPanel leftPanel = new JPanel();
         leftPanel.setLayout(new BorderLayout(10, 10));
         leftPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 10));
-        leftPanel.setPreferredSize(new Dimension(280, 600));
+        leftPanel.setPreferredSize(new Dimension(320, 600));
 
         JLabel roomListLabel = new JLabel("Added Rooms:");
 
@@ -50,13 +50,10 @@ public class HousePaintGUI extends JFrame {
         leftPanel.add(new JScrollPane(roomList), BorderLayout.CENTER);
         leftPanel.add(removeSelectedButton, BorderLayout.SOUTH);
 
-        // RIGHT PANEL - input form
+        // RIGHT PANEL - add rooms here
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new GridLayout(12, 1, 10, 10));
         formPanel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 20));
-
-        JLabel heightLabel = new JLabel("Enter house height (in cm):");
-        heightField = new JTextField();
 
         JLabel roomNameLabel = new JLabel("Enter room name:");
         roomNameField = new JTextField();
@@ -67,14 +64,14 @@ public class HousePaintGUI extends JFrame {
         JLabel lengthLabel = new JLabel("Enter room length (in cm):");
         lengthField = new JTextField();
 
+        JLabel heightLabel = new JLabel("Enter room height (in cm):");
+        heightField = new JTextField();
+
         addRoomButton = new JButton("Add Room");
         clearAllButton = new JButton("Clear All");
         calculateTotalButton = new JButton("Calculate Total Area");
         
         resultLabel = new JLabel("Total area is:");
-
-        formPanel.add(heightLabel);
-        formPanel.add(heightField);
 
         formPanel.add(roomNameLabel);
         formPanel.add(roomNameField);
@@ -84,6 +81,9 @@ public class HousePaintGUI extends JFrame {
 
         formPanel.add(lengthLabel);
         formPanel.add(lengthField);
+
+        formPanel.add(heightLabel);
+        formPanel.add(heightField);
 
         formPanel.add(addRoomButton);
         formPanel.add(calculateTotalButton);
@@ -115,24 +115,27 @@ public class HousePaintGUI extends JFrame {
 
             double width = Double.parseDouble(widthField.getText());
             double length = Double.parseDouble(lengthField.getText());
+            double height = Double.parseDouble(heightField.getText());
 
-            Room room = new Room(width, length, roomName);
+            Room room = new Room(width, length, height, roomName);
             rooms.add(room);
 
             String roomText = room.getRoomName()
                     + " - Width: " + room.getWidth() + " cm"
-                    + ", Length: " + room.getLength() + " cm";
+                    + ", Length: " + room.getLength() + " cm"
+                    + ", Height: " + room.getHeight() + " cm";
 
             roomListModel.addElement(roomText);
 
             roomNameField.setText("");
             widthField.setText("");
             lengthField.setText("");
+            heightField.setText("");
 
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Please enter valid numbers for width and length.",
+                    "Please enter valid numbers for width, lenght and height.",
                     "Input Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -159,48 +162,36 @@ public class HousePaintGUI extends JFrame {
     }
 
     private void calculateTotalArea() {
-        try {
-            if (rooms.isEmpty()) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Please add at least one room first.",
-                        "Input Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
-                return;
-            }
-
-            double height = Double.parseDouble(heightField.getText());
-
-            House house = new House(height, null);
-
-            double totalArea = 0;
-
-            for (Room room : rooms) {
-                double area = house.calculatePaintArea(room, height);
-                totalArea += area;
-            }
-
-            resultLabel.setText("Total area to paint: " + totalArea + " cm²");
-
-        } catch (NumberFormatException ex) {
+        if (rooms.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Please enter a valid number for height.",
+                    "Please add at least one room first.",
                     "Input Error",
                     JOptionPane.ERROR_MESSAGE
             );
+            return;
         }
+
+        House house = new House();
+
+        double totalArea = 0;
+
+        for (Room room : rooms) {
+            double area = house.calculatePaintArea(room);
+            totalArea += area;
+        }
+
+        resultLabel.setText("Total area to paint: " + totalArea + " cm²");
     }
 
     private void clearAll() {
         rooms.clear();
         roomListModel.clear();
 
-        heightField.setText("");
         roomNameField.setText("");
         widthField.setText("");
         lengthField.setText("");
+        heightField.setText("");
 
         resultLabel.setText("Total area is:");
     }

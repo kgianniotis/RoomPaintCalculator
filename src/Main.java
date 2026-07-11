@@ -31,15 +31,15 @@ public class Main {
             double length = scan.nextDouble();
             scan.nextLine();
 
-            Room room = new Room(width, length, name);
+            Room room = new Room(width, length, height, name);
             house.add(room);
         }
 
-        House myHouse = new House(height, null);
+        House myHouse = new House();
         double totalArea =0;
 
         for (Room r : house) {
-            double area = myHouse.calculatePaintArea(r, height);
+            double area = myHouse.calculatePaintArea(r);
             System.out.println("The " + r.getRoomName() + " room has an area of : " + area);
             totalArea +=area;
         }
